@@ -1,0 +1,13 @@
+name: Daily Summary Report
+on:
+  schedule:
+    - cron: "30 17 * * *"   # 11:00 PM IST
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Daily Summary Edge Function
+        run: |
+          curl -X POST "https://taoppoazfeqhjvyyjnqy.supabase.co/functions/v1/daily-summary" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON }}" \
+          -H "Content-Type: application/json"
